@@ -1,17 +1,27 @@
 # GastoFácil — Landing page
 
-Sitio web informativo de **GastoFácil**, plataforma SaaS multi-tenant para la
-administración de pagos de gastos comunes en comunidades habitacionales.
+Sitio web informativo de **GastoFácil**, plataforma para administrar los pagos de
+gastos comunes en condominios y comunidades.
 
-- `index.html` — contenido (propósito, funciones, ventajas, cómo funciona, roles, FAQ, contacto)
-- `styles.css` — estilos, responsive sin dependencias
-- `script.js` — menú móvil y año dinámico
+- Landing pública: https://gastofacil-landing.femedinare.workers.dev
+- Aplicación: https://gastofacil.femedinare.tech
+
+## Estructura
+
+- `public/index.html` — contenido y metadatos (`canonical`, `og:*`)
+- `public/styles.css` — tokens compartidos con `gastofacil-frontend` y estilos
+- `public/script.js` — selector de tema, menú móvil y año dinámico
+- `public/favicon.svg` — marca, usada como logo y favicon (la misma que en la app)
+- `public/og-image.png` — imagen social de 1200×630px
+- `public/fonts/` — Geist Variable (latin), servida localmente
 
 Sitio 100% estático, sin build. Vista previa local:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 -d public
 ```
 
-La plataforma está en https://gastofacil.femedinare.tech/ y el proyecto es de
-[Mastema Tech Solutions](https://mastema.tech).
+Si la landing cambia de dominio, actualiza `canonical`, `og:url` y `og:image` en
+`public/index.html`.
+
+Un proyecto de [Mastema Tech Solutions](https://mastema.tech).

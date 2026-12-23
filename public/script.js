@@ -8,7 +8,10 @@
 
     const isDark = () => root.getAttribute('data-theme') !== 'light';
 
-    function syncToggles() {
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function syncTheme() {
+        if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--background').trim();
         toggles.forEach((toggle) => toggle.setAttribute('aria-pressed', String(isDark())));
     }
 
@@ -21,11 +24,11 @@
         } catch {
             // Sin almacenamiento disponible: el tema dura lo que dure la visita
         }
-        syncToggles();
+        syncTheme();
     }
 
     toggles.forEach((toggle) => toggle.addEventListener('click', toggleTheme));
-    syncToggles();
+    syncTheme();
 })();
 
 // Mobile menu toggle

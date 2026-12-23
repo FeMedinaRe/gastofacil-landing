@@ -1,34 +1,42 @@
-// Theme management: el tema inicial lo aplica el script del <head> (index.html)
+// Selector de tema. El tema inicial lo aplica el script del <head> (index.html)
 (function() {
     'use strict';
 
     const THEME_STORAGE_KEY = 'gastofacil-theme';
     const root = document.documentElement;
-    const toggles = document.querySelectorAll('[data-theme-toggle]');
-
-    const isDark = () => root.getAttribute('data-theme') !== 'light';
-
+    const selects = document.querySelectorAll('[data-theme-select]');
     const themeColor = document.querySelector('meta[name="theme-color"]');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-    function syncTheme() {
+    const parsePreference = (value) => (value === 'light' || value === 'dark' ? value : 'system');
+
+    // preference: 'light', 'dark' o 'system' (sigue al dispositivo)
+    function applyPreference(preference) {
+        root.dataset.themePreference = preference;
+        root.dataset.theme = preference === 'system' ? (systemDark.matches ? 'dark' : 'light') : preference;
+        selects.forEach((select) => { select.value = preference; });
         if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--background').trim();
-        toggles.forEach((toggle) => toggle.setAttribute('aria-pressed', String(isDark())));
     }
 
-    // La preferencia se guarda solo cuando la persona usa el selector
-    function toggleTheme() {
-        const next = isDark() ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
+    // Se guarda solo cuando la persona elige; «Según el dispositivo» borra lo guardado
+    function choosePreference(preference) {
         try {
-            localStorage.setItem(THEME_STORAGE_KEY, next);
+            if (preference === 'system') localStorage.removeItem(THEME_STORAGE_KEY);
+            else localStorage.setItem(THEME_STORAGE_KEY, preference);
         } catch {
             // Sin almacenamiento disponible: el tema dura lo que dure la visita
         }
-        syncTheme();
+        applyPreference(preference);
     }
 
-    toggles.forEach((toggle) => toggle.addEventListener('click', toggleTheme));
-    syncTheme();
+    selects.forEach((select) => {
+        select.addEventListener('change', () => choosePreference(parsePreference(select.value)));
+    });
+    systemDark.addEventListener('change', () => applyPreference(parsePreference(root.dataset.themePreference)));
+    window.addEventListener('storage', (event) => {
+        if (event.key === THEME_STORAGE_KEY || event.key === null) applyPreference(parsePreference(event.newValue));
+    });
+    applyPreference(parsePreference(root.dataset.themePreference));
 })();
 
 // Mobile menu toggle

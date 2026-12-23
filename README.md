@@ -9,7 +9,7 @@ gastos comunes en condominios y comunidades.
 ## Estructura
 
 - `public/index.html` — contenido y metadatos (`canonical`, `og:*`)
-- `public/styles.css` — tokens compartidos con `gastofacil-frontend` y estilos
+- `public/styles.css` — estilos y tokens Obsidian (oscuro) / Cloud (claro), compartidos con `gastofacil-frontend`
 - `public/script.js` — selector de tema, menú móvil, equivalente en pesos y año dinámico
 - `public/favicon.svg` — marca, usada como logo y favicon (la misma que en la app)
 - `public/og-image.png` — imagen social de 1200×630px

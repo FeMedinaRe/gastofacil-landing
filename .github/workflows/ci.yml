@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Detecta cambios del catálogo aunque la landing no se modifique
+    - cron: '0 12 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Landing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check script syntax
+        run: node --check public/script.js
+
+      - name: Compare plans with the API catalog
+        run: node scripts/check-plans.mjs

@@ -60,10 +60,40 @@
     const mobileThemeToggle = document.getElementById('theme-toggle-mobile');
     
     if (menuToggle && mobileNav) {
-        menuToggle.addEventListener('click', function() {
-            const expanded = this.getAttribute('aria-expanded') === 'true';
-            this.setAttribute('aria-expanded', !expanded);
-            mobileNav.classList.toggle('active');
+        const isOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+
+        const setMenu = (open, returnFocus) => {
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            mobileNav.classList.toggle('active', open);
+            if (returnFocus) menuToggle.focus({ preventScroll: true });
+        };
+
+        menuToggle.addEventListener('click', () => setMenu(!isOpen(), false));
+
+        mobileNav.addEventListener('click', (event) => {
+            if (!event.target.closest('a')) return;
+            setMenu(false, false);
+            // El salto al ancla quita el foco: se devuelve al botón después
+            setTimeout(() => menuToggle.focus({ preventScroll: true }), 0);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isOpen()) setMenu(false, true);
+        });
+
+        // Cerrar al tocar fuera o al salir con el teclado, para no tapar el contenido
+        const header = menuToggle.closest('header');
+        document.addEventListener('click', (event) => {
+            if (isOpen() && !header.contains(event.target)) setMenu(false, false);
+        });
+        header.addEventListener('focusout', (event) => {
+            if (isOpen() && event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false, false);
+        });
+
+        // Al pasar a la navegación de escritorio el menú móvil deja de existir
+        window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+            if (event.matches) setMenu(false, false);
         });
     }
     

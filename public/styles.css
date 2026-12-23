@@ -317,6 +317,9 @@ body {
 .plan h3 { font-size: 1.35rem; }
 .plan-price { font-size: 2rem; font-weight: 800; color: var(--foreground); }
 .plan-price span { font-size: 0.9rem; font-weight: 600; color: var(--muted-foreground); }
+/* Equivalente en pesos: script.js reserva el alto mientras consulta la UF */
+.plan-clp { min-height: 3rem; font-size: 0.95rem; line-height: 1.5rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.plan-clp strong { display: block; color: var(--foreground); }
 .plan-tagline { color: var(--muted-foreground); font-size: 0.95rem; }
 .plan .check-list { margin: 0.5rem 0 1rem; }
 .plan .btn { margin-top: auto; text-align: center; }
@@ -331,6 +334,9 @@ body {
     padding: 0.25rem 0.8rem;
     border-radius: var(--radius-badge);
 }
+
+.pricing-note { max-width: 700px; margin: 2rem auto 0; text-align: center; color: var(--muted-foreground); font-size: 0.95rem; }
+.pricing-note p + p { margin-top: 0.5rem; }
 
 /* Enlaces dentro de texto: color de marca y subrayado, no solo color. */
 main p a:not(.btn), .footer a { color: var(--primary); }

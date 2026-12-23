@@ -10,7 +10,7 @@ gastos comunes en condominios y comunidades.
 
 - `public/index.html` — contenido y metadatos (`canonical`, `og:*`)
 - `public/styles.css` — tokens compartidos con `gastofacil-frontend` y estilos
-- `public/script.js` — selector de tema, menú móvil y año dinámico
+- `public/script.js` — selector de tema, menú móvil, equivalente en pesos y año dinámico
 - `public/favicon.svg` — marca, usada como logo y favicon (la misma que en la app)
 - `public/og-image.png` — imagen social de 1200×630px
 - `public/fonts/` — Geist Variable (latin), servida localmente
@@ -32,9 +32,14 @@ node scripts/check-plans.mjs
 
 CI ejecuta esta comparación en cada PR y una vez al día.
 
+Los precios son en UF + IVA (19 %, `data-vat-rate`). El navegador calcula el
+equivalente en pesos con `GET /api/indicators/uf`; si no responde, esa línea se
+oculta. El backend solo acepta esa consulta desde `LANDING_ORIGIN`, por lo que en
+local no se ven los pesos.
+
 ## Dominio
 
 Si la landing cambia de dominio, actualiza `canonical`, `og:url` y `og:image` en
-`public/index.html`.
+`public/index.html`, y `LANDING_ORIGIN` en el backend.
 
 Un proyecto de [Mastema Tech Solutions](https://mastema.tech).

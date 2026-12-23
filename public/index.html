@@ -235,10 +235,11 @@
                 <h2 class="section-title">Precios</h2>
                 <p class="section-lead">Planes mensuales con precio en UF, sin contratos anuales.</p>
                 <!-- Fuente: GET https://gastofacil-backend.femedinare.workers.dev/api/plans. Nombres, precios y características se copian de ahí; scripts/check-plans.mjs lo verifica en CI. -->
-                <div class="cards-3 pricing">
+                <div class="cards-3 pricing" data-vat-rate="0.19">
                     <article class="card plan" data-plan="basico">
                         <h3>Básico</h3>
-                        <p class="plan-price">0 UF <span>al mes</span></p>
+                        <p class="plan-price" data-net-uf="0">0 UF <span>al mes</span></p>
+                        <p class="plan-clp" data-plan-clp hidden></p>
                         <p class="plan-tagline">Para lugares pequeños autogestionados, como varias viviendas de una familia o grupo de amigos.</p>
                         <ul class="check-list">
                             <li>1 comunidad</li>
@@ -253,7 +254,8 @@
                     <article class="card plan plan-featured" data-plan="comunidad">
                         <p class="plan-badge">Recomendado</p>
                         <h3>Comunidad</h3>
-                        <p class="plan-price">1 UF <span>al mes</span></p>
+                        <p class="plan-price" data-net-uf="1">1 UF <span>+ IVA al mes</span></p>
+                        <p class="plan-clp" data-plan-clp hidden></p>
                         <p class="plan-tagline">Para condominios en operación.</p>
                         <ul class="check-list">
                             <li>1 comunidad</li>
@@ -267,7 +269,8 @@
                     </article>
                     <article class="card plan" data-plan="administradora">
                         <h3>Administradora</h3>
-                        <p class="plan-price">2,5 UF <span>al mes</span></p>
+                        <p class="plan-price" data-net-uf="2.5">2,5 UF <span>+ IVA al mes</span></p>
+                        <p class="plan-clp" data-plan-clp hidden></p>
                         <p class="plan-tagline">Para administradoras multi-comunidad.</p>
                         <ul class="check-list">
                             <li>Hasta 10 comunidades</li>
@@ -279,6 +282,10 @@
                         </ul>
                         <a href="https://gastofacil.femedinare.tech/register?plan=administradora" class="btn btn-secondary">Elegir Administradora</a>
                     </article>
+                </div>
+                <div class="pricing-note">
+                    <p>Precios en UF + IVA (19 %), sin costos de instalación. Los planes pagados se cobran en pesos, según la UF del día del pago, y se activan al confirmarse el pago.</p>
+                    <p data-uf-note hidden></p>
                 </div>
             </div>
         </section>

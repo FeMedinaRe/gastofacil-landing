@@ -77,6 +77,56 @@
     }
 })();
 
+// Equivalente en pesos de los planes con la UF del día. Si la consulta falla,
+// las líneas en pesos se ocultan y queda el precio en UF + IVA.
+(function() {
+    'use strict';
+
+    const UF_URL = 'https://gastofacil-backend.femedinare.workers.dev/api/indicators/uf';
+    const pricing = document.querySelector('[data-vat-rate]');
+    const note = document.querySelector('[data-uf-note]');
+    if (!pricing || !note) return;
+
+    const vatRate = Number(pricing.dataset.vatRate);
+    const lines = [...pricing.querySelectorAll('[data-plan-clp]')];
+    const pesos = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+    const ufPesos = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', minimumFractionDigits: 2 });
+
+    // Mismo redondeo que el cobro (backend, src/lib/uf.ts): total en UF a 4 decimales, luego a pesos
+    function planPesos(netUf, ufValue) {
+        const totalUf = Math.round(netUf * (1 + vatRate) * 10000) / 10000;
+        return { net: Math.round(netUf * ufValue), total: Math.round(totalUf * ufValue) };
+    }
+
+    function showPesos({ date, value_clp: ufValue }) {
+        const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date) ?? [];
+        if (!year || !Number.isFinite(ufValue) || ufValue <= 0) throw new Error('Respuesta de UF no válida');
+
+        lines.forEach((line) => {
+            const { net, total } = planPesos(Number(line.parentElement.querySelector('[data-net-uf]').dataset.netUf), ufValue);
+            const main = document.createElement('strong');
+            main.textContent = total === 0 ? `${pesos.format(0)} al mes` : `${pesos.format(total)} al mes con IVA`;
+            line.replaceChildren(main);
+            if (total > 0) line.append(`${pesos.format(net)} neto`);
+        });
+        note.textContent = `Equivalencia en pesos calculada con la UF del ${day}-${month}-${year}: ${ufPesos.format(ufValue)}.`;
+        note.hidden = false;
+    }
+
+    async function loadPesos() {
+        lines.forEach((line) => { line.hidden = false; });
+        try {
+            const response = await fetch(UF_URL, { signal: AbortSignal.timeout(8000) });
+            if (!response.ok) throw new Error(`UF: ${response.status}`);
+            showPesos(await response.json());
+        } catch {
+            lines.forEach((line) => { line.hidden = true; });
+        }
+    }
+
+    loadPesos();
+})();
+
 // Update copyright year
 (function() {
     'use strict';

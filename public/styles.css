@@ -345,6 +345,7 @@ body {
 .steps li { background: var(--dark-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
 .steps strong { color: #f8fafc; font-size: 1.1rem; display: block; margin-bottom: 0.5rem; }
 .steps p { color: #cbd5e1; }
+.steps-note { margin-top: 1rem; }
 
 .faq-item {
     background: var(--dark-2);

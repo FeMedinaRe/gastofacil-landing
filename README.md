@@ -21,6 +21,19 @@ Sitio 100% estático, sin build. Vista previa local:
 python3 -m http.server 8000 -d public
 ```
 
+## Planes
+
+La fuente de nombres, precios y características es `GET /api/plans` del backend. Si
+cambia el catálogo, copia los cambios en `public/index.html` y verifica con:
+
+```bash
+node scripts/check-plans.mjs
+```
+
+CI ejecuta esta comparación en cada PR y una vez al día.
+
+## Dominio
+
 Si la landing cambia de dominio, actualiza `canonical`, `og:url` y `og:image` en
 `public/index.html`.
 

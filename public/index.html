@@ -233,47 +233,49 @@
         <section id="precios" class="section">
             <div class="container">
                 <h2 class="section-title">Precios</h2>
-                <p class="section-lead">Planes mensuales por comunidad, sin contratos anuales ni costos ocultos.</p>
+                <p class="section-lead">Planes mensuales con precio en UF, sin contratos anuales.</p>
+                <!-- Fuente: GET https://gastofacil-backend.femedinare.workers.dev/api/plans. Nombres, precios y características se copian de ahí; scripts/check-plans.mjs lo verifica en CI. -->
                 <div class="cards-3 pricing">
-                    <article class="card plan">
+                    <article class="card plan" data-plan="basico">
                         <h3>Básico</h3>
-                        <p class="plan-price">0 UF <span>/ mes</span></p>
+                        <p class="plan-price">0 UF <span>al mes</span></p>
                         <p class="plan-tagline">Para lugares pequeños autogestionados, como varias viviendas de una familia o grupo de amigos.</p>
                         <ul class="check-list">
-                            <li>1 comunidad, hasta 10 unidades.</li>
-                            <li>1 usuario administrador.</li>
-                            <li>Registro y consulta de pagos.</li>
-                            <li>Historial de pagos de hasta 12 meses.</li>
-                            <li>Documentos hasta 512 MB.</li>
-                            <li>Gratis.</li>
+                            <li>1 comunidad</li>
+                            <li>Hasta 10 unidades</li>
+                            <li>1 usuario administrador</li>
+                            <li>Registro y consulta de pagos</li>
+                            <li>Historial de pagos: máximo 12 meses</li>
+                            <li>Documentos hasta 512 MB</li>
                         </ul>
                         <a href="https://gastofacil.femedinare.tech/register?plan=basico" class="btn btn-secondary">Empezar gratis</a>
                     </article>
-                    <article class="card plan plan-featured">
+                    <article class="card plan plan-featured" data-plan="comunidad">
                         <p class="plan-badge">Recomendado</p>
                         <h3>Comunidad</h3>
-                        <p class="plan-price">1 UF <span>/ mes</span></p>
+                        <p class="plan-price">1 UF <span>al mes</span></p>
                         <p class="plan-tagline">Para condominios en operación.</p>
                         <ul class="check-list">
-                            <li>1 comunidad (sin gestión de múltiples comunidades).</li>
-                            <li>Unidades ilimitadas.</li>
-                            <li>Hasta 5 usuarios administradores.</li>
-                            <li>Historial de pagos ilimitado.</li>
-                            <li>Documentos hasta 5 GB.</li>
-                            <li>Soporte por ticket con respuesta dentro de 24 horas.</li>
+                            <li>1 comunidad</li>
+                            <li>Unidades ilimitadas</li>
+                            <li>Hasta 5 usuarios administradores</li>
+                            <li>Historial de pagos ilimitado</li>
+                            <li>Documentos hasta 5 GB</li>
+                            <li>Soporte por ticket con respuesta dentro de 24 horas</li>
                         </ul>
                         <a href="https://gastofacil.femedinare.tech/register?plan=comunidad" class="btn btn-primary">Elegir Comunidad</a>
                     </article>
-                    <article class="card plan">
+                    <article class="card plan" data-plan="administradora">
                         <h3>Administradora</h3>
-                        <p class="plan-price">2,5 UF <span>/ mes</span></p>
+                        <p class="plan-price">2,5 UF <span>al mes</span></p>
                         <p class="plan-tagline">Para administradoras multi-comunidad.</p>
                         <ul class="check-list">
-                            <li>Hasta 10 comunidades.</li>
-                            <li>Unidades ilimitadas por comunidad.</li>
-                            <li>Panel de superadministrador.</li>
-                            <li>Reportes consolidados.</li>
-                            <li>Soporte prioritario por ticket y mensajería directa.</li>
+                            <li>Hasta 10 comunidades</li>
+                            <li>Unidades ilimitadas por comunidad</li>
+                            <li>Historial de pagos ilimitado</li>
+                            <li>Panel de superadministrador</li>
+                            <li>Reportes consolidados</li>
+                            <li>Soporte prioritario por ticket y mensajería directa</li>
                         </ul>
                         <a href="https://gastofacil.femedinare.tech/register?plan=administradora" class="btn btn-secondary">Elegir Administradora</a>
                     </article>

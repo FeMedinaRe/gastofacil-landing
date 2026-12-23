@@ -13,6 +13,7 @@
  * Oscuro es el tema por defecto mientras la app sea solo oscura.
  */
 :root {
+    color-scheme: dark;
     --background: #0a0a0a;
     --surface-soft: #171717;
     --card: #171717;
@@ -35,6 +36,7 @@
 }
 
 [data-theme="light"] {
+    color-scheme: light;
     --background: #ffffff;
     --surface-soft: #f1f8f5;
     --card: #ffffff;
@@ -104,6 +106,10 @@ body {
     height: 20px;
 }
 
+/* El icono muestra el tema al que se cambia */
+.icon-moon, [data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
 /* Navbar */
 .navbar {
     position: sticky;
@@ -169,6 +175,9 @@ body {
 }
 .nav-links a:hover { color: var(--primary); }
 .theme-toggle-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     min-height: 44px;
     margin-top: 1rem;
@@ -182,6 +191,10 @@ body {
     cursor: pointer;
 }
 .theme-toggle-mobile:hover { background: var(--muted); }
+.switch { width: 40px; height: 24px; padding: 3px; border-radius: var(--radius-badge); background: var(--input); }
+.switch::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--background); }
+[aria-pressed="true"] .switch { background: var(--primary); }
+[aria-pressed="true"] .switch::before { margin-left: auto; }
 
 /* Buttons */
 .btn {

@@ -1,53 +1,31 @@
-// Theme management
+// Theme management: el tema inicial lo aplica el script del <head> (index.html)
 (function() {
     'use strict';
-    
+
     const THEME_STORAGE_KEY = 'gastofacil-theme';
-    
-    function getInitialTheme() {
-        const stored = localStorage.getItem(THEME_STORAGE_KEY);
-        if (stored === 'dark' || stored === 'light') {
-            return stored;
-        }
-        // Oscuro por defecto mientras la app sea solo oscura
-        return 'dark';
+    const root = document.documentElement;
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+
+    const isDark = () => root.getAttribute('data-theme') !== 'light';
+
+    function syncToggles() {
+        toggles.forEach((toggle) => toggle.setAttribute('aria-pressed', String(isDark())));
     }
-    
-    function setTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem(THEME_STORAGE_KEY, theme);
-        updateThemeIcons(theme);
-    }
-    
+
+    // La preferencia se guarda solo cuando la persona usa el selector
     function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme') || 'light';
-        const next = current === 'light' ? 'dark' : 'light';
-        setTheme(next);
-    }
-    
-    function updateThemeIcons(theme) {
-        const sunIcon = document.getElementById('theme-icon-sun');
-        const moonIcon = document.getElementById('theme-icon-moon');
-        const mobileText = document.getElementById('theme-text-mobile');
-        
-        if (theme === 'dark') {
-            if (sunIcon) sunIcon.style.display = 'block';
-            if (moonIcon) moonIcon.style.display = 'none';
-            if (mobileText) mobileText.textContent = 'Cambiar a modo claro';
-        } else {
-            if (sunIcon) sunIcon.style.display = 'none';
-            if (moonIcon) moonIcon.style.display = 'block';
-            if (mobileText) mobileText.textContent = 'Cambiar a modo oscuro';
+        const next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+            localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch {
+            // Sin almacenamiento disponible: el tema dura lo que dure la visita
         }
+        syncToggles();
     }
-    
-    // Initialize theme on load
-    const initialTheme = getInitialTheme();
-    setTheme(initialTheme);
-    
-    // Expose globally for button clicks
-    window.toggleTheme = toggleTheme;
-    window.setTheme = setTheme;
+
+    toggles.forEach((toggle) => toggle.addEventListener('click', toggleTheme));
+    syncToggles();
 })();
 
 // Mobile menu toggle
@@ -56,8 +34,6 @@
     
     const menuToggle = document.querySelector('.menu-toggle');
     const mobileNav = document.querySelector('.mobile-nav');
-    const desktopThemeToggle = document.getElementById('theme-toggle');
-    const mobileThemeToggle = document.getElementById('theme-toggle-mobile');
     
     if (menuToggle && mobileNav) {
         const isOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
@@ -95,15 +71,6 @@
         window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
             if (event.matches) setMenu(false, false);
         });
-    }
-    
-    // Theme toggle handlers
-    if (desktopThemeToggle) {
-        desktopThemeToggle.addEventListener('click', window.toggleTheme);
-    }
-    
-    if (mobileThemeToggle) {
-        mobileThemeToggle.addEventListener('click', window.toggleTheme);
     }
 })();
 

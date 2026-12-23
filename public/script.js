@@ -9,8 +9,8 @@
         if (stored === 'dark' || stored === 'light') {
             return stored;
         }
-        // Default to system preference
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        // Oscuro por defecto mientras la app sea solo oscura
+        return 'dark';
     }
     
     function setTheme(theme) {
@@ -44,15 +44,6 @@
     // Initialize theme on load
     const initialTheme = getInitialTheme();
     setTheme(initialTheme);
-    
-    // Listen for system theme changes
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        const stored = localStorage.getItem(THEME_STORAGE_KEY);
-        // Only auto-switch if user hasn't manually set a preference
-        if (!stored) {
-            setTheme(e.matches ? 'dark' : 'light');
-        }
-    });
     
     // Expose globally for button clicks
     window.toggleTheme = toggleTheme;

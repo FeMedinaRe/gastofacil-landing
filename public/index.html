@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,16 +15,23 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="GastoFácil: la forma simple de administrar los gastos comunes">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#f5f6f7">
     <title>GastoFácil | Administración simple de gastos comunes</title>
     <link rel="canonical" href="https://gastofacil-landing.femedinare.workers.dev/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script>
-        // Antes de la hoja de estilos: aplica el tema guardado sin destello. Por defecto, oscuro.
-        try {
-            if (localStorage.getItem('gastofacil-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
-        } catch { /* sin almacenamiento: queda el tema por defecto */ }
+        // Antes de la hoja de estilos, para que el tema no parpadee. Lo guardado manda; si no hay, el dispositivo.
+        // Misma regla que script.js; los colores repiten --background de styles.css.
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('gastofacil-theme'); } catch { /* sin almacenamiento */ }
+            var chosen = saved === 'light' || saved === 'dark';
+            var dark = chosen ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            document.documentElement.dataset.themePreference = chosen ? saved : 'system';
+            if (dark) document.querySelector('meta[name="theme-color"]').content = '#0b0d10';
+        })();
     </script>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -33,7 +40,7 @@
 
     <header class="navbar">
         <div class="nav-content">
-            <a href="#inicio" class="logo" aria-label="GastoFácil, ir al inicio"><img src="favicon.svg" alt="" width="28" height="28">GastoFácil</a>
+            <a href="#inicio" class="logo" aria-label="GastoFácil, ir al inicio"><svg class="logo-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" /><path d="M6.5 14.5 16 7l9.5 7.5" /><path d="m10.5 19.5 4 4 7.5-7.5" /></svg>GastoFácil</a>
             <nav class="desktop-nav" aria-label="Navegación principal">
                 <ul class="nav-links-desktop">
                     <li><a href="#funciones">Funciones</a></li>
@@ -42,14 +49,16 @@
                     <li><a href="#faq">Preguntas</a></li>
                 </ul>
             </nav>
-            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Modo oscuro" aria-pressed="true">
-                <svg class="icon-sun" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                <svg class="icon-moon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-            </button>
+            <div class="theme-select">
+                <svg class="icon-system" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+                <svg class="icon-light" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                <svg class="icon-dark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                <select data-theme-select aria-label="Tema">
+                    <option value="system">Según el dispositivo</option>
+                    <option value="light">Claro</option>
+                    <option value="dark">Oscuro</option>
+                </select>
+            </div>
             <a href="https://gastofacil.femedinare.tech/login" class="btn btn-secondary btn-sm">Ingresar</a>
             <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
                 <span></span>
@@ -63,11 +72,13 @@
                 <li><a href="#como-funciona">Cómo funciona</a></li>
                 <li><a href="#precios">Precios</a></li>
                 <li><a href="#faq">Preguntas</a></li>
-                <li>
-                    <button type="button" class="theme-toggle-mobile" data-theme-toggle aria-pressed="true">
-                        <span>Modo oscuro</span>
-                        <span class="switch" aria-hidden="true"></span>
-                    </button>
+                <li class="theme-row">
+                    <label for="theme-mobile">Tema</label>
+                    <select id="theme-mobile" data-theme-select>
+                        <option value="system">Según el dispositivo</option>
+                        <option value="light">Claro</option>
+                        <option value="dark">Oscuro</option>
+                    </select>
                 </li>
             </ul>
         </nav>
@@ -95,7 +106,7 @@
                         <div class="mock-bar"><span></span><span></span><span></span></div>
                         <div class="mock-body">
                             <p class="mock-title">Mi condominio</p>
-                            <div class="mock-row"><span>Pagos del mes</span><strong>Al día</strong></div>
+                            <div class="mock-row"><span>Pagos del mes</span><strong class="mock-ok">Al día</strong></div>
                             <div class="mock-row"><span>Documentos</span><strong>Disponibles</strong></div>
                             <div class="mock-row"><span>Accesos</span><strong>Por rol</strong></div>
                         </div>
@@ -235,10 +246,11 @@
                 <h2 class="section-title">Precios</h2>
                 <p class="section-lead">Planes mensuales con precio en UF, sin contratos anuales.</p>
                 <!-- Fuente: GET https://gastofacil-backend.femedinare.workers.dev/api/plans. Nombres, precios y características se copian de ahí; scripts/check-plans.mjs lo verifica en CI. -->
-                <div class="cards-3 pricing">
+                <div class="cards-3 pricing" data-vat-rate="0.19">
                     <article class="card plan" data-plan="basico">
                         <h3>Básico</h3>
-                        <p class="plan-price">0 UF <span>al mes</span></p>
+                        <p class="plan-price" data-net-uf="0">0 UF <span>al mes</span></p>
+                        <p class="plan-clp" data-plan-clp hidden></p>
                         <p class="plan-tagline">Para lugares pequeños autogestionados, como varias viviendas de una familia o grupo de amigos.</p>
                         <ul class="check-list">
                             <li>1 comunidad</li>
@@ -253,7 +265,8 @@
                     <article class="card plan plan-featured" data-plan="comunidad">
                         <p class="plan-badge">Recomendado</p>
                         <h3>Comunidad</h3>
-                        <p class="plan-price">1 UF <span>al mes</span></p>
+                        <p class="plan-price" data-net-uf="1">1 UF <span>+ IVA al mes</span></p>
+                        <p class="plan-clp" data-plan-clp hidden></p>
                         <p class="plan-tagline">Para condominios en operación.</p>
                         <ul class="check-list">
                             <li>1 comunidad</li>
@@ -267,7 +280,8 @@
                     </article>
                     <article class="card plan" data-plan="administradora">
                         <h3>Administradora</h3>
-                        <p class="plan-price">2,5 UF <span>al mes</span></p>
+                        <p class="plan-price" data-net-uf="2.5">2,5 UF <span>+ IVA al mes</span></p>
+                        <p class="plan-clp" data-plan-clp hidden></p>
                         <p class="plan-tagline">Para administradoras multi-comunidad.</p>
                         <ul class="check-list">
                             <li>Hasta 10 comunidades</li>
@@ -279,6 +293,10 @@
                         </ul>
                         <a href="https://gastofacil.femedinare.tech/register?plan=administradora" class="btn btn-secondary">Elegir Administradora</a>
                     </article>
+                </div>
+                <div class="pricing-note">
+                    <p>Precios en UF + IVA (19 %), sin costos de instalación. Los planes pagados se cobran en pesos, según la UF del día del pago, y se activan al confirmarse el pago.</p>
+                    <p data-uf-note hidden></p>
                 </div>
             </div>
         </section>

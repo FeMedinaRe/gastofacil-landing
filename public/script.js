@@ -2,7 +2,7 @@
 (function() {
     'use strict';
 
-    const THEME_STORAGE_KEY = 'gastofacil-theme';
+    const THEME_STORAGE_KEY = 'gastofacil-theme-v2';
     const root = document.documentElement;
     const selects = document.querySelectorAll('[data-theme-select]');
     const themeColor = document.querySelector('meta[name="theme-color"]');

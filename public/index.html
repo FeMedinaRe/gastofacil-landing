@@ -25,7 +25,10 @@
         // Misma regla que script.js; los colores repiten --background de styles.css.
         (function () {
             var saved = null;
-            try { saved = localStorage.getItem('gastofacil-theme'); } catch { /* sin almacenamiento */ }
+            try {
+                localStorage.removeItem('gastofacil-theme'); // clave del sitio anterior: no cuenta como elección
+                saved = localStorage.getItem('gastofacil-theme-v2');
+            } catch { /* sin almacenamiento */ }
             var chosen = saved === 'light' || saved === 'dark';
             var dark = chosen ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
             document.documentElement.dataset.theme = dark ? 'dark' : 'light';

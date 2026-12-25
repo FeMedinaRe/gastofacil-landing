@@ -357,6 +357,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
     .cards-3, .split { grid-template-columns: 1fr; }
     .hero h1 { font-size: 2rem; }
     .section { padding: 3rem 0; }
+    /* Área táctil >=44 px; el margen negativo conserva el espaciado */
+    .faq-item summary, .footer-links a { padding-block: 9px; margin-block: -9px; }
+    .footer-links a { display: inline-block; min-width: 44px; }
 }
 @media (max-width: 359px) {
     .nav-content { gap: 0.5rem; padding-left: 1rem; padding-right: 1rem; }
